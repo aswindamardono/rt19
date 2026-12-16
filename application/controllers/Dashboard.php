@@ -6,6 +6,7 @@ class Dashboard extends MY_Controller {
     public function __construct() {
         parent::__construct();
         $this->load->model('Dashboard_model');
+        $this->load->model('Pengunjung_model');
     }
 
     public function index() {
@@ -17,6 +18,9 @@ class Dashboard extends MY_Controller {
         $data['total_pemasukan'] = $this->Dashboard_model->get_total_pemasukan();
         $data['total_pengeluaran'] = $this->Dashboard_model->get_total_pengeluaran();
         $data['total_tunggakan'] = $this->Dashboard_model->get_total_tunggakan();
+
+        // Visitor Statistics (Guest / Sebelum Login & Logged In)
+        $data['visitor_stats'] = $this->Pengunjung_model->get_summary();
         
         // Arrears list
         $data['warga_menunggak'] = $this->Dashboard_model->get_warga_menunggak();

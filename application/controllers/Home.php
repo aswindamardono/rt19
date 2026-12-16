@@ -13,6 +13,7 @@ class Home extends CI_Controller {
         $this->load->model('Pengumuman_model');
         $this->load->model('Struktur_model');
         $this->load->model('Inventaris_model');
+        $this->load->model('Pengunjung_model');
     }
 
     /**
@@ -23,6 +24,9 @@ class Home extends CI_Controller {
         if ($this->session->userdata('logged_in')) {
             redirect('dashboard');
         }
+
+        // Catat pengunjung sebelum login (halaman awal)
+        $this->Pengunjung_model->record_guest('home');
 
         $prev_time = strtotime('first day of last month');
         $month     = (int) date('n', $prev_time);
@@ -120,6 +124,8 @@ class Home extends CI_Controller {
      * Halaman Struktur Organisasi
      */
     public function struktur() {
+        $this->Pengunjung_model->record_guest('info/struktur');
+
         $data = [
             'page_title'   => 'Struktur Organisasi',
             'active_menu'  => 'struktur',
@@ -134,6 +140,8 @@ class Home extends CI_Controller {
      * Halaman Pengumuman
      */
     public function pengumuman() {
+        $this->Pengunjung_model->record_guest('info/pengumuman');
+
         $data = [
             'page_title'   => 'Pengumuman Warga',
             'active_menu'  => 'pengumuman',
@@ -148,6 +156,8 @@ class Home extends CI_Controller {
      * Halaman Inventaris Barang RT
      */
     public function inventaris() {
+        $this->Pengunjung_model->record_guest('info/inventaris');
+
         $data = [
             'page_title'   => 'Inventaris Barang RT',
             'active_menu'  => 'inventaris',

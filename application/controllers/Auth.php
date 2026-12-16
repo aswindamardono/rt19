@@ -6,6 +6,7 @@ class Auth extends CI_Controller {
     public function __construct() {
         parent::__construct();
         $this->load->model('Auth_model');
+        $this->load->model('Pengunjung_model');
     }
 
     public function index() {
@@ -43,6 +44,7 @@ class Auth extends CI_Controller {
                 
                 $this->Auth_model->update_last_login($user->id);
                 $this->Auth_model->log_activity($user->id, 'Login ke sistem', 'Auth');
+                $this->Pengunjung_model->record_login($user->id, 'auth/login', true);
 
                 redirect('dashboard');
             } else {

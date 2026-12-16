@@ -21,6 +21,10 @@ class MY_Controller extends CI_Controller {
         
         $this->data['user_id'] = $this->user_id;
         $this->data['role_id'] = $this->role_id;
+
+        // Catat kunjungan user yang sudah login (jika belum tercatat hari ini)
+        $this->load->model('Pengunjung_model');
+        $this->Pengunjung_model->record_login($this->user_id);
     }
 
     protected function check_role($allowed_roles = []) {

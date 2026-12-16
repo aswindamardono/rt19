@@ -8,6 +8,69 @@
       max-width: 20%;
     }
   }
+  .visitor-stat-card {
+    background: #ffffff;
+    border-radius: 1rem;
+    border: 1px solid rgba(16, 185, 129, 0.14);
+    box-shadow: 0 4px 12px rgba(6, 78, 59, 0.06);
+    padding: 1.15rem 1.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    height: 100%;
+  }
+  .visitor-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(6, 78, 59, 0.1);
+  }
+  .visitor-stat-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    flex-shrink: 0;
+  }
+  .visitor-stat-icon.guest {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.15), rgba(56, 189, 248, 0.25));
+    color: #0284c7;
+  }
+  .visitor-stat-icon.login {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(20, 184, 166, 0.25));
+    color: #059669;
+  }
+  .visitor-stat-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.2rem;
+  }
+  .visitor-stat-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #064e3b;
+    line-height: 1.15;
+    margin-bottom: 0.35rem;
+  }
+  .visitor-stat-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.76rem;
+    color: #475569;
+  }
+  .visitor-stat-pill {
+    background: #f1f5f9;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    font-weight: 600;
+  }
 </style>
 
 <div class="row">
@@ -73,6 +136,55 @@
       <a href="<?= base_url('iuran/tunggakan') ?>" class="small-box-footer">
         Lebih Lanjut <i class="fas fa-arrow-circle-right ml-1"></i>
       </a>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     STATISTIK PENGUNJUNG WEB (SEBELUM LOGIN & SUDAH LOGIN)
+     ============================================================ -->
+<?php
+  $v_guest_total = isset($visitor_stats['guest_total']) ? (int) $visitor_stats['guest_total'] : 0;
+  $v_guest_today = isset($visitor_stats['guest_today']) ? (int) $visitor_stats['guest_today'] : 0;
+  $v_guest_month = isset($visitor_stats['guest_month']) ? (int) $visitor_stats['guest_month'] : 0;
+  $v_login_total = isset($visitor_stats['login_total']) ? (int) $visitor_stats['login_total'] : 0;
+  $v_login_today = isset($visitor_stats['login_today']) ? (int) $visitor_stats['login_today'] : 0;
+  $v_login_month = isset($visitor_stats['login_month']) ? (int) $visitor_stats['login_month'] : 0;
+?>
+<div class="row">
+  <div class="col-md-6 col-12 mb-3" data-aos="fade-up" data-aos-delay="520">
+    <div class="visitor-stat-card">
+      <div class="d-flex align-items-center" style="gap: 1rem; min-width: 0;">
+        <div class="visitor-stat-icon guest">
+          <i class="fas fa-globe"></i>
+        </div>
+        <div style="min-width: 0;">
+          <div class="visitor-stat-label">Pengunjung Halaman Awal (Sebelum Login)</div>
+          <div class="visitor-stat-value"><?= number_format($v_guest_total, 0, ',', '.') ?></div>
+          <div class="visitor-stat-meta">
+            <span class="visitor-stat-pill">Hari ini: <?= number_format($v_guest_today, 0, ',', '.') ?></span>
+            <span class="visitor-stat-pill">Bulan ini: <?= number_format($v_guest_month, 0, ',', '.') ?></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 col-12 mb-3" data-aos="fade-up" data-aos-delay="560">
+    <div class="visitor-stat-card">
+      <div class="d-flex align-items-center" style="gap: 1rem; min-width: 0;">
+        <div class="visitor-stat-icon login">
+          <i class="fas fa-user-check"></i>
+        </div>
+        <div style="min-width: 0;">
+          <div class="visitor-stat-label">Pengunjung Sudah Login</div>
+          <div class="visitor-stat-value"><?= number_format($v_login_total, 0, ',', '.') ?></div>
+          <div class="visitor-stat-meta">
+            <span class="visitor-stat-pill">Hari ini: <?= number_format($v_login_today, 0, ',', '.') ?></span>
+            <span class="visitor-stat-pill">Bulan ini: <?= number_format($v_login_month, 0, ',', '.') ?></span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
