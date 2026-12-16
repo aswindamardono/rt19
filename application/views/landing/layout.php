@@ -1240,7 +1240,7 @@ $active = isset($active_menu) ? $active_menu : 'keuangan';
      ============================================================ -->
   <footer class="pub-footer">
     &copy; <?= date('Y') ?> Sistem Informasi Manajemen RT &middot;
-    By <a href="https://arasitc.com"><strong>ArasITC</strong></a>
+    By <a href="https://arasitc.com" target="_blank"><strong>ArasITC</strong></a>
   </footer>
 
   <!-- ============================================================
