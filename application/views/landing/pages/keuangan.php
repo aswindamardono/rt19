@@ -75,14 +75,14 @@
       transaksi lengkap per bulan dan tahun.</span>
   </div>
 
-  <!-- CTA -->
+  <!-- CTA
   <div class="pub-cta" data-aos="zoom-in" data-aos-delay="200">
     <h3>Pengurus RT-19?</h3>
     <p>Masuk untuk mengelola data warga, kas, iuran, dan surat menyurat.</p>
     <a href="<?= base_url('auth') ?>" class="pub-cta-btn">
       <i class="fas fa-sign-in-alt"></i> Login Sekarang
     </a>
-  </div>
+  </div> -->
 
 </div>
 

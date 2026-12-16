@@ -93,7 +93,7 @@
       </form>
 
       <p class="rt-login-foot">
-        &copy; <?= date('Y') ?> By ArasITC
+        &copy; <?= date('Y') ?> By <a href="https://arasitc.com"><strong>ArasITC</strong></a>
       </p>
     </div>
   </div>

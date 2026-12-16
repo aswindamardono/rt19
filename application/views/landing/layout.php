@@ -85,7 +85,7 @@ $active = isset($active_menu) ? $active_menu : 'keuangan';
       height: 36px;
       border-radius: 50%;
       object-fit: cover;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10);
     }
 
     .pub-topnav-cta {
@@ -1239,7 +1239,8 @@ $active = isset($active_menu) ? $active_menu : 'keuangan';
      FOOTER
      ============================================================ -->
   <footer class="pub-footer">
-    &copy; <?= date('Y') ?> Sistem Informasi Manajemen RT &middot; By <strong>ArasITC</strong>
+    &copy; <?= date('Y') ?> Sistem Informasi Manajemen RT &middot;
+    By <a href="https://arasitc.com"><strong>ArasITC</strong></a>
   </footer>
 
   <!-- ============================================================
